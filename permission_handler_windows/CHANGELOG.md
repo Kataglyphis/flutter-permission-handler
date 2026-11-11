@@ -1,8 +1,15 @@
-## 0.2.3
+## 0.2.5
 
 * Fixes compilation with `clang-cl` (LLVM) by explicitly wrapping the request results map in a `flutter::EncodableValue` before passing it to `result->Success()`.
-* Removes the unused `this` capture and the unused parameter names from the `Geolocator.PositionChanged` lambda, which triggered `-Wunused-lambda-capture` and `-Wunused-parameter`.
-* Iterates the requested permissions with a `size_t` index, fixing the signed/unsigned comparison warning that `/W4 /WX` builds turn into an error.
+* Iterates the requested permissions with a `size_t` index, fixing the signed/unsigned comparison that `/W4 /WX` builds turn into an error under `clang-cl`.
+
+## 0.2.4
+
+* Lazily creates the Windows `Geolocator` only when checking location service status.
+
+## 0.2.3
+
+* Fixes the build with Visual Studio 2026 by dropping the `/await` compiler option. The plugin already compiles as C++20 and now uses standard coroutines.
 
 ## 0.2.2
 

@@ -34,10 +34,14 @@ on:
       CODECOV_TOKEN:
         required: false
 
+permissions:
+  contents: read
+
 jobs:
   ci:
     name: ${{ inputs.package }}
     runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: 60
 
     # Bash on every runner, Windows included (Git Bash), so a multi-line
     # example build stops at its first failing command everywhere. GitHub runs

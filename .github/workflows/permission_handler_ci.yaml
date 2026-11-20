@@ -29,7 +29,8 @@ permissions:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     outputs:
       android: ${{ steps.filter.outputs.android }}
       apple: ${{ steps.filter.outputs.apple }}
@@ -78,7 +79,7 @@ jobs:
     uses: ./.github/workflows/permission_handler_package.yaml
     with:
       package: permission_handler_platform_interface
-      runs-on: ubuntu-latest
+      runs-on: ubuntu-26.04
       unit-tests: true
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
@@ -89,7 +90,7 @@ jobs:
     uses: ./.github/workflows/permission_handler_package.yaml
     with:
       package: permission_handler_android
-      runs-on: ubuntu-latest
+      runs-on: ubuntu-26.04
       java: true
       example-build: flutter build apk --release
 
@@ -105,7 +106,7 @@ jobs:
     uses: ./.github/workflows/permission_handler_package.yaml
     with:
       package: permission_handler_apple
-      runs-on: macos-latest
+      runs-on: macos-26
       example-build: |
         dart run permission_handler_apple:select release
         flutter build ios --no-codesign --release
@@ -120,7 +121,7 @@ jobs:
     uses: ./.github/workflows/permission_handler_package.yaml
     with:
       package: permission_handler_windows
-      runs-on: windows-latest
+      runs-on: windows-2025
       example-build: flutter build windows --release
 
   app_facing:
@@ -129,7 +130,7 @@ jobs:
     uses: ./.github/workflows/permission_handler_package.yaml
     with:
       package: permission_handler
-      runs-on: macos-latest
+      runs-on: macos-26
       java: true
       unit-tests: true
       example-build: |
@@ -141,7 +142,8 @@ jobs:
   ci-result:            # ← the only required check
     needs: [changes, platform_interface, android, apple, windows, app_facing]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
     steps:
       - run: |
           if [[ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" == "true" ]]; then

@@ -16,7 +16,8 @@ permissions:
 
 jobs:
   stale:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
     steps:
       # At Baseflow, we mark issues with the `status: needs more info` label when more information is
       # required to be able to solve an issue. When nobody (either original poster or other community 
@@ -39,7 +40,7 @@ jobs:
       # the `status: needs more info` label, the issue should be closed automatically.
       # 5. Set the `close-issue-message` parameter with a text that will be placed as a comment to the respective issue that
       # is closed to explain why the issue was closed.
-      - uses: actions/stale@v8
+      - uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93 # v11.0.0 uses a supported Node runtime.
         with:
           stale-issue-label: 'status: needs more info'
           days-before-stale: -1
